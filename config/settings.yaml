@@ -1,0 +1,255 @@
+# DataSleuth Configuration
+# Enterprise Data Quality & Anomaly AI Agent
+
+# Application Settings
+app:
+  name: "DataSleuth"
+  version: "1.0.0"
+  debug: false
+  log_level: "INFO"
+  host: "0.0.0.0"
+  port: 8000
+
+# Database Settings
+database:
+  url: "postgresql://user:password@localhost/datasleuth"
+  pool_size: 10
+  max_overflow: 20
+  echo: false
+
+# Data Warehouse Connections
+warehouses:
+  snowflake:
+    account: "your-account"
+    user: "your-username"
+    password: "your-password"
+    warehouse: "your-warehouse"
+    database: "your-database"
+    schema: "PUBLIC"
+    role: "your-role"
+    
+  bigquery:
+    project_id: "your-project-id"
+    dataset_id: "your-dataset-id"
+    credentials_path: "path/to/service-account.json"
+    location: "US"
+    
+  redshift:
+    host: "your-cluster.redshift.amazonaws.com"
+    port: 5439
+    database: "your-database"
+    user: "your-username"
+    password: "your-password"
+    schema: "public"
+
+# Data Quality Rules
+quality_rules:
+  default:
+    completeness:
+      null_threshold: 10.0  # Maximum 10% null values
+      empty_column_threshold: 100.0  # No completely empty columns
+    
+    accuracy:
+      range_validation: true
+      format_validation: true
+      business_rule_validation: true
+    
+    consistency:
+      data_type_consistency: true
+      format_consistency: true
+      value_consistency: true
+    
+    uniqueness:
+      primary_key_uniqueness: 100.0  # Primary keys must be 100% unique
+      expected_unique_threshold: 95.0  # Expected unique columns should be 95%+ unique
+    
+    validity:
+      data_type_validation: true
+      range_validation: true
+      format_validation: true
+    
+    timeliness:
+      max_age_hours: 24  # Data should be no older than 24 hours
+      update_frequency_hours: 1  # Expected update frequency
+
+# Anomaly Detection Settings
+anomaly_detection:
+  statistical:
+    z_score_threshold: 3.0  # Standard deviations for outlier detection
+    iqr_multiplier: 1.5  # IQR multiplier for outlier detection
+    
+  ml:
+    isolation_forest_contamination: 0.1
+    min_samples_for_ml: 100
+    
+  drift_detection:
+    drift_threshold: 0.1  # Statistical significance threshold
+    historical_window_days: 30  # Days of historical data to compare
+
+# Health Scoring Weights
+health_scoring:
+  weights:
+    completeness: 0.25
+    accuracy: 0.25
+    consistency: 0.15
+    timeliness: 0.15
+    uniqueness: 0.10
+    validity: 0.10
+  
+  thresholds:
+    excellent: 90
+    good: 80
+    fair: 70
+    poor: 60
+    critical: 50
+
+# Monitoring Settings
+monitoring:
+  default_schedule: "daily"
+  default_alert_threshold: 80.0
+  notification_channels:
+    - email
+    - slack
+    - webhook
+  
+  schedules:
+    hourly: "0 * * * *"
+    daily: "0 2 * * *"
+    weekly: "0 2 * * 1"
+    monthly: "0 2 1 * *"
+
+# Alerting Configuration
+alerts:
+  email:
+    smtp_host: "smtp.gmail.com"
+    smtp_port: 587
+    username: "your-email@gmail.com"
+    password: "your-app-password"
+    from_address: "alerts@datasleuth.ai"
+    
+  slack:
+    webhook_url: "https://hooks.slack.com/services/YOUR/WEBHOOK/URL"
+    channel: "#data-quality"
+    username: "DataSleuth"
+    
+  webhook:
+    default_url: "https://your-webhook-endpoint.com/data-quality"
+    timeout_seconds: 30
+
+# Security Settings
+security:
+  jwt_secret: "your-jwt-secret-key"
+  jwt_algorithm: "HS256"
+  jwt_expiration_hours: 24
+  
+  cors:
+    allowed_origins:
+      - "http://localhost:3000"
+      - "https://your-frontend-domain.com"
+    allowed_methods:
+      - "GET"
+      - "POST"
+      - "PUT"
+      - "DELETE"
+    allowed_headers:
+      - "*"
+
+# Logging Configuration
+logging:
+  level: "INFO"
+  format: "json"
+  handlers:
+    file:
+      enabled: true
+      path: "logs/datasleuth.log"
+      max_size: "100MB"
+      backup_count: 5
+    
+    console:
+      enabled: true
+    
+    syslog:
+      enabled: false
+      host: "localhost"
+      port: 514
+
+# Performance Settings
+performance:
+  query_timeout_seconds: 3600
+  max_concurrent_queries: 10
+  cache_enabled: true
+  cache_ttl_seconds: 3600
+  
+  profiling:
+    enabled: true
+    sample_rate: 0.1  # Profile 10% of queries
+    
+  optimization:
+    query_optimization: true
+    cost_estimation: true
+    result_caching: true
+
+# Machine Learning Settings
+ml:
+  model_storage_path: "models/"
+  training_data_path: "data/training/"
+  
+  models:
+    anomaly_detection:
+      type: "isolation_forest"
+      parameters:
+        contamination: 0.1
+        random_state: 42
+    
+    health_prediction:
+      type: "prophet"
+      parameters:
+        changepoint_prior_scale: 0.05
+        seasonality_prior_scale: 10.0
+    
+    drift_detection:
+      type: "ks_test"
+      parameters:
+        significance_level: 0.05
+
+# Dashboard Settings
+dashboard:
+  enabled: true
+  port: 3000
+  host: "localhost"
+  
+  features:
+    real_time_monitoring: true
+    historical_trends: true
+    alert_management: true
+    issue_investigation: true
+    predictive_analytics: true
+    custom_reports: true
+
+# API Settings
+api:
+  rate_limit:
+    enabled: true
+    requests_per_minute: 100
+    burst_size: 20
+  
+  documentation:
+    enabled: true
+    title: "DataSleuth API"
+    description: "Enterprise Data Quality & Anomaly AI Agent API"
+    version: "1.0.0"
+  
+  metrics:
+    enabled: true
+    prometheus_endpoint: "/metrics"
+
+# Development Settings
+development:
+  mock_data: false
+  debug_mode: false
+  hot_reload: true
+  
+  testing:
+    enabled: true
+    test_data_path: "tests/data/"
+    coverage_threshold: 80 
